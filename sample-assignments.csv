@@ -1,0 +1,6 @@
+issueDate,dueDate,subject,title,description,completed
+2024-01-15,2024-01-30,Mathematics,Algebra Homework,Solve quadratic equations,false
+2024-01-16,2024-02-01,Science,Lab Report,Write experiment results for chemistry lab,true
+2024-01-17,2024-02-05,English,Essay Writing,Write 500-word essay on climate change,false
+2024-01-18,2024-02-10,History,Research Project,Research on World War II,true
+2024-01-19,2024-02-15,Computer Science,Coding Assignment,Implement binary search algorithm,false
