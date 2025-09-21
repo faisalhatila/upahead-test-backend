@@ -11,10 +11,6 @@ const assignmentSchema = Joi.object({
     'string.empty': 'Due date is required',
     'any.required': 'Due date is required'
   }),
-  subject: Joi.string().required().messages({
-    'string.empty': 'Subject is required',
-    'any.required': 'Subject is required'
-  }),
   title: Joi.string().required().messages({
     'string.empty': 'Title is required',
     'any.required': 'Title is required'
@@ -30,7 +26,7 @@ const assignmentSchema = Joi.object({
     Joi.string().valid('true', 'false', 'TRUE', 'FALSE', '1', '0', 'yes', 'no', 'YES', 'NO'),
     Joi.any().valid(null, 'null', 'NULL', '')
   ).optional()
-});
+}).unknown(true); // Allow unknown fields (like 'subject') to be ignored
 
 // Date validation function
 const isValidDate = (dateString: string): boolean => {
@@ -100,7 +96,6 @@ export const validateAssignmentRow = (
   const assignment: ProcessedAssignment = {
     issueDate: new Date(value.issueDate),
     dueDate: new Date(value.dueDate),
-    subject: value.subject.trim(),
     title: value.title.trim(),
     description: value.description?.trim() || '',
     completed: parseBoolean(value.completed),
@@ -121,14 +116,12 @@ const normalizeHeader = (header: string): string => {
 // Validate file headers
 export const validateFileHeaders = (headers: string[]): ValidationError[] => {
   const errors: ValidationError[] = [];
-  const requiredHeaders = ['issueDate', 'dueDate', 'subject', 'title'];
-  const optionalHeaders = ['description', 'completed', 'important'];
-  const allValidHeaders = [...requiredHeaders, ...optionalHeaders];
+  const requiredHeaders = ['issueDate', 'dueDate', 'title'];
 
   // Normalize headers for comparison
   const normalizedHeaders = headers.map(normalizeHeader);
 
-  // Check for required headers
+  // Only check for required headers - ignore any extra columns
   requiredHeaders.forEach(header => {
     if (!normalizedHeaders.includes(header)) {
       errors.push({
@@ -140,18 +133,6 @@ export const validateFileHeaders = (headers: string[]): ValidationError[] => {
     }
   });
 
-  // Check for unknown headers
-  headers.forEach(header => {
-    const normalized = normalizeHeader(header);
-    if (!allValidHeaders.includes(normalized)) {
-      errors.push({
-        row: 0,
-        field: 'header',
-        message: `Unknown column: ${header}`,
-        value: header
-      });
-    }
-  });
-
+  // No longer check for unknown headers - we'll ignore extra columns
   return errors;
 };

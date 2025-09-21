@@ -1,6 +1,6 @@
 # Thomas Upahead Backend
 
-A Node.js Express TypeScript backend API for managing assignments with Firebase authentication and Firestore database integration.
+A Node.js Express TypeScript backend API for managing tasks with Firebase authentication and Firestore database integration. This is an enhanced todo list application with AI-powered features.
 
 ## Features
 
@@ -10,6 +10,9 @@ A Node.js Express TypeScript backend API for managing assignments with Firebase 
 - ✅ Data validation and error handling
 - 🚀 TypeScript support
 - 📝 Comprehensive API endpoints
+- 🤖 AI-powered task creation from natural language
+- 💬 AI-generated motivational messages for tasks
+- ⏱️ Rate limiting for AI features
 
 ## Prerequisites
 
@@ -86,10 +89,10 @@ Form data:
 **Required CSV/Excel columns:**
 - `issueDate` (string, required)
 - `dueDate` (string, required) 
-- `subject` (string, required)
 - `title` (string, required)
 - `description` (string, optional)
 - `completed` (boolean/string, optional - null/empty treated as false)
+- `important` (boolean/string, optional - null/empty treated as false)
 
 #### Get User Assignments
 ```
@@ -122,6 +125,30 @@ Content-Type: application/json
 DELETE /api/assignments/:id
 ```
 
+### AI Features
+
+#### Create Task from Natural Language
+```
+POST /api/assignments/ai-create
+Content-Type: application/json
+
+{
+  "prompt": "Create a task to review quarterly reports due next Friday"
+}
+```
+
+**Rate Limiting:** 3 attempts per user, 24-hour cooldown after limit reached.
+
+#### Get AI Rate Limit Status
+```
+GET /api/assignments/ai-status
+```
+
+#### Generate AI Motivational Message
+```
+GET /api/assignments/ai-message?title=Task Title&description=Optional Description
+```
+
 ### Health Check
 ```
 GET /health
@@ -131,9 +158,9 @@ GET /health
 
 ### CSV Example
 ```csv
-issueDate,dueDate,subject,title,description,completed
-2024-01-15,2024-01-30,Mathematics,Algebra Homework,Solve equations,false
-2024-01-16,2024-02-01,Science,Lab Report,Write experiment results,true
+issueDate,dueDate,title,description,completed,important
+2024-01-15,2024-01-30,Algebra Homework,Solve equations,false,true
+2024-01-16,2024-02-01,Lab Report,Write experiment results,true,false
 ```
 
 ### Excel Example
@@ -141,12 +168,11 @@ Same column structure as CSV, with headers in the first row.
 
 ## Data Structure
 
-Assignments are stored in Firestore with the following structure:
+Tasks are stored in Firestore with the following structure:
 ```typescript
 {
   issueDate: Date,
   dueDate: Date,
-  subject: string,
   title: string,
   description: string,
   completed: boolean,

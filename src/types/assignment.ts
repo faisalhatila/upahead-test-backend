@@ -1,7 +1,6 @@
 export interface AssignmentData {
   issueDate: string;
   dueDate: string;
-  subject: string;
   title: string;
   description?: string;
   completed?: boolean | null;
@@ -10,7 +9,6 @@ export interface AssignmentData {
 export interface ProcessedAssignment {
   issueDate: Date;
   dueDate: Date;
-  subject: string;
   title: string;
   description: string;
   completed: boolean;
