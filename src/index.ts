@@ -49,7 +49,9 @@ const allowedOrigins = [
   'http://127.0.0.1:3001',
   'http://127.0.0.1:5173',
   'http://127.0.0.1:8080',
-  'http://127.0.0.1:4200'
+  'http://127.0.0.1:4200',
+  'https://upahead-test-frontend.vercel.app', // Production frontend
+  'https://upahead-test-backend.vercel.app' // Production backend (if deployed)
 ];
 
 // Add custom origin from environment if provided
